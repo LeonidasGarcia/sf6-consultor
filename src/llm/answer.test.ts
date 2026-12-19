@@ -9,13 +9,18 @@ const usage = {
   outputTokens: { total: 1, text: 1, reasoning: 0 },
 };
 
+type Part =
+  Awaited<ReturnType<MockLanguageModelV4["doStream"]>>["stream"] extends ReadableStream<infer P>
+    ? P
+    : never;
+
 describe("answer", () => {
   it("runs the requested tool, logs it and hands the data back to the model", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     let step = 0;
     const model = new MockLanguageModelV4({
       doStream: async () => ({
-        stream: simulateReadableStream({
+        stream: simulateReadableStream<Part>({
           chunks:
             step++ === 0
               ? [
