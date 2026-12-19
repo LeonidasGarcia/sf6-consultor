@@ -1,0 +1,45 @@
+# Data
+
+Frame data comes from the JSON files of [sf6-sensei](https://github.com/RyoSogawa/sf6-sensei) (`packages/data/src/generated`), one file per character.
+
+## Source facts
+
+- The project is an MCP server, not a REST API. The plan is to use its JSON directly.
+- Its data is derived from the SuperCombo wiki.
+- Updates are manual. According to its history, the 2026-12-06 refresh was applied only partially.
+- Records carry their own fetch date, ranging from 2026-08-19 to 2026-12-06.
+
+## Verified coverage
+
+Measured on 2026-12-19 over the `main` branch: 32 characters, 2442 moves.
+
+| Field | Moves with a value |
+|-------|--------------------|
+| Active | 2442 |
+| Notes | 2422 |
+| Startup | 2410 |
+| Recovery | 2306 |
+| Properties | 2204 |
+| Damage | 2117 |
+| On hit | 2063 |
+| On block | 1900 |
+| Attack range | 1633 (all 80 throws included) |
+| After Drive Rush | 510 |
+| Drive Rush cancel | 317 |
+
+An empty field may mean "not applicable" or "unknown"; this has not been checked.
+
+## Gaps
+
+| Gap | State | Candidate source |
+|-----|-------|------------------|
+| Drive system, Burnout | No general explanation; Burnout only appears in 89 move notes | Own texts, supported by the [SuperCombo glossary](https://srk.shib.live/w/Street_Fighter_6/Glossary) |
+| Combos and strategies | Missing | SuperCombo character pages |
+| Patch history | Missing | Official Capcom notes |
+| Lore | Missing | Official Capcom profiles |
+
+## License
+
+- Upstream code is MIT; the frame data is **CC-BY-SA-4.0**.
+- Redistributing it requires attribution, indicating changes, and sharing under the same license.
+- Terms for copying text from the wiki or from Capcom have not been reviewed.

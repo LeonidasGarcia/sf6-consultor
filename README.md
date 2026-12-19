@@ -1,0 +1,14 @@
+# SF6 Consultor
+
+A personal learning project: ask Street Fighter 6 frame data and game mechanics questions in natural language, answered only from the project's own dataset.
+
+**Status:** planning. No code yet. Next step: the application plan.
+
+## Documents
+
+| Document | What it holds |
+|----------|---------------|
+| [Decisions](docs/decisions.md) | Goal, architecture, stack, model, language |
+| [Scope](docs/scope.md) | What version 1 includes and leaves out |
+| [Data](docs/data.md) | Data source, verified coverage, gaps, license |
+| [Plan](docs/plan.md) | Proposed structure, tools and build steps |
