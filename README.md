@@ -17,3 +17,7 @@ A personal learning project: ask Street Fighter 6 frame data and game mechanics 
 ## Data attribution
 
 The frame data in `data/upstream/` is copied unmodified from [sf6-sensei](https://github.com/RyoSogawa/sf6-sensei), which derives it from the [SuperCombo Wiki](https://wiki.supercombo.gg/w/Street_Fighter_6). It is licensed under [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `data/upstream/NOTICE` and `data/upstream/LICENSE`. Street Fighter is a trademark of Capcom. This is an unofficial fan project.
+
+## Nicknames
+
+Add your own slang in `data/own/aliases.json`, then run `npm test`: it fails if a nickname points to a character or input that does not exist.

@@ -1,0 +1,129 @@
+{
+  "characters": {
+    "akuma": [
+      "gouki"
+    ],
+    "cviper": [
+      "viper"
+    ],
+    "dhalsim": [
+      "sim"
+    ],
+    "e_honda": [
+      "honda"
+    ],
+    "kimberly": [
+      "kim"
+    ],
+    "m_bison": [
+      "bison",
+      "dictador"
+    ],
+    "zangief": [
+      "gief"
+    ]
+  },
+  "moves": {
+    "all": {
+      "HPHK": [
+        "drive impact",
+        "impacto",
+        "di"
+      ],
+      "MPMK": [
+        "drive parry",
+        "parry"
+      ],
+      "6HPHK": [
+        "drive reversal"
+      ],
+      "LPLK": [
+        "agarre"
+      ],
+      "5LPLK": [
+        "agarre"
+      ],
+      "4LPLK": [
+        "agarre hacia atras"
+      ]
+    },
+    "ryu": {
+      "623LP": [
+        "shoryu"
+      ],
+      "623MP": [
+        "shoryu"
+      ],
+      "623HP": [
+        "shoryu"
+      ],
+      "623PP": [
+        "shoryu"
+      ],
+      "236LP": [
+        "bola de fuego"
+      ],
+      "236MP": [
+        "bola de fuego"
+      ],
+      "236HP": [
+        "bola de fuego"
+      ],
+      "236PP": [
+        "bola de fuego"
+      ]
+    },
+    "ken": {
+      "623LP": [
+        "shoryu"
+      ],
+      "623MP": [
+        "shoryu"
+      ],
+      "623HP": [
+        "shoryu"
+      ],
+      "623PP": [
+        "shoryu"
+      ],
+      "236LP": [
+        "bola de fuego"
+      ],
+      "236MP": [
+        "bola de fuego"
+      ],
+      "236HP": [
+        "bola de fuego"
+      ],
+      "236PP": [
+        "bola de fuego"
+      ]
+    },
+    "akuma": {
+      "623LP": [
+        "shoryu"
+      ],
+      "623MP": [
+        "shoryu"
+      ],
+      "623HP": [
+        "shoryu"
+      ],
+      "623PP": [
+        "shoryu"
+      ],
+      "236LP": [
+        "bola de fuego"
+      ],
+      "236MP": [
+        "bola de fuego"
+      ],
+      "236HP": [
+        "bola de fuego"
+      ],
+      "236PP": [
+        "bola de fuego"
+      ]
+    }
+  }
+}
