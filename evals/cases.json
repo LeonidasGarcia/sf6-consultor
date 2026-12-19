@@ -1,0 +1,17 @@
+[
+  {
+    "id": "juri-2hp-on-block",
+    "question": "¿cuánto es el fuerte agachado de Juri en bloqueo?",
+    "expect": { "character": "juri", "input": "2HP", "field": "onBlock", "value": -11 }
+  },
+  {
+    "id": "juri-2hp-startup",
+    "question": "startup del 2HP de Juri",
+    "expect": { "character": "juri", "input": "2HP", "field": "startup", "value": 8 }
+  },
+  {
+    "id": "unknown-character",
+    "question": "¿cuál es el startup del 2HP de Sol Badguy?",
+    "expect": { "noData": true }
+  }
+]
