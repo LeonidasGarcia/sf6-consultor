@@ -29,6 +29,12 @@ Measured on 2026-12-19 over the `main` branch: 32 characters, 2442 moves.
 
 An empty field may mean "not applicable" or "unknown"; this has not been checked.
 
+**Move ids are not unique**: 176 ids cover 364 rows. Do not look moves up by id; use `input.numpad`.
+
+- 168 ids repeat because variants really share an input (for example, block and recovery versions).
+- 8 ids collide although the inputs differ, apparently because the id drops characters such as `~`. Akuma: `236KK` (OD Demon Raid) and `236K~K` (Demon Blade Kick, a follow-up) are both `akuma__236kk`.
+- An input is not unique either (169 cases), so a lookup must return every match.
+
 ## Gaps
 
 | Gap | State | Candidate source |
