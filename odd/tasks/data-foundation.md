@@ -25,3 +25,4 @@ Objective: project setup and validated data import. Branch: `feat/data-foundatio
 - 2026-12-19: the user pointed out that 236KK (Demon Raid) and Demon Blade Kick are different inputs. Confirmed: 236K~K. Corrected the explanation: 8 of 176 duplicate ids come from different inputs, 168 from shared inputs.
 - 2026-12-19: at the user's request, the branch history was re-segmented into setup, script, data, loader and docs commits.
 - 2026-12-19: user agreed ("Sip") to validate during data:import before writing. RED (module missing), then green.
+- 2026-12-19: user chose a SF6_DATA_COMMIT variable and asked "podriamos incluir un log que verifique si la version del commit es antigua". RED (new signature and missing module), then green.

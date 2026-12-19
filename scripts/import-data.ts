@@ -1,17 +1,20 @@
 // Downloads the upstream data at a pinned commit into data/upstream/.
-// Without an argument it re-imports the commit recorded in SOURCE.json.
+// Commit precedence: argument, SF6_DATA_COMMIT (.env), then SOURCE.json.
 // Usage: npm run data:import [-- <commit>]
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { describeFreshness } from "./describe-freshness.ts";
 import { resolveCommit } from "./resolve-commit.ts";
 import { validateCharacters } from "./validate-characters.ts";
 
 const REPO = "RyoSogawa/sf6-sensei";
 const root = path.join(import.meta.dirname, "..", "data", "upstream");
-const commit = resolveCommit(
+const { commit, from } = resolveCommit(
   process.argv[2],
+  process.env.SF6_DATA_COMMIT,
   await readFile(path.join(root, "SOURCE.json"), "utf8"),
 );
+console.log(`Using commit ${commit.slice(0, 7)} from ${from}`);
 
 async function download(url: string): Promise<string> {
   const response = await fetch(url);
@@ -21,6 +24,14 @@ async function download(url: string): Promise<string> {
 
 const raw = (file: string) =>
   download(`https://raw.githubusercontent.com/${REPO}/${commit}/${file}`);
+
+// Informative only: a failed check must not block the import.
+try {
+  const url = `https://api.github.com/repos/${REPO}/compare/${commit}...main`;
+  console.log(describeFreshness(JSON.parse(await download(url))));
+} catch (error) {
+  console.log(`Could not check how old the commit is: ${(error as Error).message}`);
+}
 
 const listing: { name: string }[] = JSON.parse(
   await download(

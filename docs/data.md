@@ -49,3 +49,7 @@ An empty field may mean "not applicable" or "unknown"; this has not been checked
 - Upstream code is MIT; the frame data is **CC-BY-SA-4.0**.
 - Redistributing it requires attribution, indicating changes, and sharing under the same license.
 - Terms for copying text from the wiki or from Capcom have not been reviewed.
+
+## Updating
+
+`npm run data:import` picks the commit in this order: argument (`-- <commit>`), `SF6_DATA_COMMIT` in `.env`, then `data/upstream/SOURCE.json`. It reports which one it used and whether `main` has newer data. A value left in `.env` overrides the recorded commit.

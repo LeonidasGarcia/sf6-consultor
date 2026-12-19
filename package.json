@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "data:import": "node scripts/import-data.ts"
+    "data:import": "node --env-file-if-exists=.env scripts/import-data.ts"
   },
   "dependencies": {
     "next": "16.5.3",

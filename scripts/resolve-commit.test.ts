@@ -5,14 +5,31 @@ const source = JSON.stringify({ commit: "abc123" });
 
 describe("resolveCommit", () => {
   it("defaults to the commit of the current data", () => {
-    expect(resolveCommit(undefined, source)).toBe("abc123");
+    expect(resolveCommit(undefined, undefined, source)).toEqual({
+      commit: "abc123",
+      from: "data/upstream/SOURCE.json",
+    });
   });
 
-  it("prefers the commit given as argument", () => {
-    expect(resolveCommit("def456", source)).toBe("def456");
+  it("prefers the environment variable over the source file", () => {
+    expect(resolveCommit(undefined, "env789", source)).toEqual({
+      commit: "env789",
+      from: "SF6_DATA_COMMIT",
+    });
   });
 
-  it("fails clearly when the source file has no commit", () => {
-    expect(() => resolveCommit(undefined, "{}")).toThrow(/SOURCE\.json/);
+  it("prefers the argument over everything", () => {
+    expect(resolveCommit("def456", "env789", source)).toEqual({
+      commit: "def456",
+      from: "argument",
+    });
+  });
+
+  it("ignores an empty environment variable", () => {
+    expect(resolveCommit(undefined, "", source).commit).toBe("abc123");
+  });
+
+  it("fails clearly when there is no commit anywhere", () => {
+    expect(() => resolveCommit(undefined, undefined, "{}")).toThrow(/SOURCE\.json/);
   });
 });
