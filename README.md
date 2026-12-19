@@ -12,3 +12,4 @@ A personal learning project: ask Street Fighter 6 frame data and game mechanics 
 | [Scope](docs/scope.md) | What version 1 includes and leaves out |
 | [Data](docs/data.md) | Data source, verified coverage, gaps, license |
 | [Plan](docs/plan.md) | Proposed structure, tools and build steps |
+| [Validation](docs/validation.md) | What is checked in the data, and what is not |
