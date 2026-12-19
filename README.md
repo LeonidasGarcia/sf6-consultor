@@ -21,3 +21,19 @@ The frame data in `data/upstream/` is copied unmodified from [sf6-sensei](https:
 ## Nicknames
 
 Add your own slang in `data/own/aliases.json`, then run `npm test`: it fails if a nickname points to a character or input that does not exist.
+
+## Run the chat
+
+Add to `.env` (never committed):
+
+```
+GOOGLE_GENERATIVE_AI_API_KEY=   # required, from Google AI Studio
+LLM_MODEL=                      # optional, default gemini-3.8-flash
+LANGFUSE_PUBLIC_KEY=            # optional, enables tracing
+LANGFUSE_SECRET_KEY=
+LANGFUSE_BASE_URL=              # region of your Langfuse project
+```
+
+Then run `npm run dev` and open http://localhost:3000. Tool calls are printed in the terminal.
+
+Expected answers for evaluation live in `evals/cases.json`; there is no runner against the model yet.
