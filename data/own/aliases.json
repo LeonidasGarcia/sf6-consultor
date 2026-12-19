@@ -16,8 +16,7 @@
       "kim"
     ],
     "m_bison": [
-      "bison",
-      "dictador"
+      "bison"
     ],
     "zangief": [
       "gief"
@@ -27,7 +26,6 @@
     "all": {
       "HPHK": [
         "drive impact",
-        "impacto",
         "di"
       ],
       "MPMK": [
@@ -49,80 +47,103 @@
     },
     "ryu": {
       "623LP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623MP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623HP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623PP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "236LP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236MP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236HP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236PP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ]
     },
     "ken": {
       "623LP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623MP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623HP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623PP": [
         "shoryu"
       ],
       "236LP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236MP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236HP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236PP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ]
     },
     "akuma": {
       "623LP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623MP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623HP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "623PP": [
-        "shoryu"
+        "shoryu",
+        "dp"
       ],
       "236LP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236MP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236HP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ],
       "236PP": [
-        "bola de fuego"
+        "bola de fuego",
+        "kame"
       ]
     }
   }
