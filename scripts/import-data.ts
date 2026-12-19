@@ -4,6 +4,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { resolveCommit } from "./resolve-commit.ts";
+import { validateCharacters } from "./validate-characters.ts";
 
 const REPO = "RyoSogawa/sf6-sensei";
 const root = path.join(import.meta.dirname, "..", "data", "upstream");
@@ -39,6 +40,12 @@ const files = [
 
 // Download everything before touching disk, so a failure keeps the current data.
 const contents = await Promise.all(files.map(([from]) => raw(from)));
+
+validateCharacters(
+  files.flatMap(([, to], i): [string, string][] =>
+    to.startsWith("characters/") ? [[to, contents[i]]] : [],
+  ),
+);
 
 await rm(root, { recursive: true, force: true });
 await mkdir(path.join(root, "characters"), { recursive: true });

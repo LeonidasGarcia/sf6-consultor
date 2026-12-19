@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import { type Character, characterSchema } from "./schema";
+import { type Character, characterSchema } from "./schema.ts";
 
 const CHARACTERS_DIR = path.join(process.cwd(), "data", "upstream", "characters");
 

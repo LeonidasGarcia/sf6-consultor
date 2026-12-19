@@ -1,10 +1,10 @@
 # Data validation
 
-Every character file is checked against a Zod schema **when it is loaded**. A file that does not match makes the load fail and names the field.
+Every character file is checked against a Zod schema **before an import is written** and again **when it is loaded**. A file that does not match stops the process and names the field.
 
 ## Quick path
 
-After importing data, run `npm test`. The import script itself does not validate.
+`npm run data:import` validates before writing: if it fails, the current data is kept. `npm test` validates the stored files and runs the extra checks below.
 
 ## Where it lives
 
@@ -13,6 +13,7 @@ After importing data, run `npm test`. The import script itself does not validate
 | `src/domain/schema.ts` | The expected shape of characters and moves |
 | `src/domain/load-characters.ts` | Reads the files and applies the schema |
 | `src/domain/load-characters.test.ts` | Runs it against the real data |
+| `scripts/validate-characters.ts` | Applies the schema to an import before it is written |
 
 ## Checked
 
