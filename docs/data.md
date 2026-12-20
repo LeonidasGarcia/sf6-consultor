@@ -29,6 +29,8 @@ Measured on 2026-12-19 over the `main` branch: 32 characters, 2442 moves.
 
 An empty field may mean "not applicable" or "unknown"; this has not been checked.
 
+**`damage` is often only the first hit.** `damageText` lists every hit (`400x5 (2000)`). `src/domain/damage.ts` computes the total only for clear formats and returns null otherwise.
+
 **Move ids are not unique**: 176 ids cover 364 rows. Do not look moves up by id; use `input.numpad`.
 
 - 168 ids repeat because variants really share an input (for example, block and recovery versions).

@@ -19,3 +19,4 @@ Objective: filter, character and punish questions work. Branch: `feat/more-tools
 
 - L1: "Primero comittea al main y luego comienzas"
 - Evidence: RED (missing modules), then green. A test assumption was wrong (Ryu 5LP is -1, not safe) and led to a separate "nothing_fast_enough" verdict. Tool commits 5407db2, aa8b75a. Not yet run against the real model.
+- 2026-12-20: found while reviewing real answers: punishes ranked by first-hit damage (Shinku Hadoken as 400 instead of 2000). User: "Sip" to fix it. RED, then green.

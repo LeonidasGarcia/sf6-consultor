@@ -1,5 +1,6 @@
 import { tool } from "ai";
 import { z } from "zod";
+import { totalDamage } from "../domain/damage.ts";
 import { findCharacter, findMoves } from "../domain/find.ts";
 import type { Character, Move } from "../domain/schema.ts";
 import type { Dataset } from "./get-move.ts";
@@ -22,14 +23,29 @@ const usableFromNeutral = (m: Move) =>
   m.category !== "taunt" &&
   (m.category !== "drive" || m.input.numpad === "HPHK");
 
+// Moves without a safe total cannot be ranked, so they are never cut from the answer.
 function candidates(attacker: Character, advantage: number) {
-  return attacker.moves
-    .flatMap((m) =>
-      usableFromNeutral(m) && m.startup !== null && m.startup <= advantage && m.damage
-        ? [{ name: m.name.en, input: m.input.numpad, startup: m.startup, damage: m.damage }]
-        : [],
+  const all = attacker.moves
+    .filter(
+      (m) =>
+        usableFromNeutral(m) && m.startup !== null && m.startup <= advantage && (m.damage || m.damageText),
     )
-    .sort((a, b) => b.damage - a.damage);
+    .map((m) => ({
+      name: m.name.en,
+      input: m.input.numpad,
+      startup: m.startup as number,
+      totalDamage: totalDamage(m),
+      damageText: m.damageText,
+    }));
+  const ranked = all
+    .flatMap((c) => (c.totalDamage === null ? [] : [{ ...c, totalDamage: c.totalDamage }]))
+    .sort((a, b) => b.totalDamage - a.totalDamage);
+
+  return {
+    total: all.length,
+    punishes: ranked.slice(0, LIMIT),
+    unranked: all.filter((c) => c.totalDamage === null),
+  };
 }
 
 export function findPunishes(data: Dataset, query: z.infer<typeof inputSchema>) {
@@ -49,19 +65,21 @@ export function findPunishes(data: Dataset, query: z.infer<typeof inputSchema>) 
     defender: defender.name.en,
     caveat: CAVEAT,
     variants: moves.map((m) => {
-      const all = m.onBlock !== null && m.onBlock < 0 ? candidates(attacker, -m.onBlock) : [];
+      const found =
+        m.onBlock !== null && m.onBlock < 0
+          ? candidates(attacker, -m.onBlock)
+          : { total: 0, punishes: [], unranked: [] };
       const verdict = () => {
         if (m.onBlock === null) return "no_data" as const;
         if (m.onBlock >= 0) return "safe" as const;
-        return all.length ? ("punishable" as const) : ("nothing_fast_enough" as const);
+        return found.total ? ("punishable" as const) : ("nothing_fast_enough" as const);
       };
       return {
         name: m.name.en,
         input: m.input.numpad,
         onBlock: m.onBlock,
         verdict: verdict(),
-        total: all.length,
-        punishes: all.slice(0, LIMIT),
+        ...found,
       };
     }),
     sources: [defender, attacker].map((c) => ({ url: c.source.url, fetchedAt: c.source.fetchedAt })),

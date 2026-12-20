@@ -32,10 +32,15 @@ describe("findPunishes", () => {
     expect(inputs).not.toContain("6HPHK");
   });
 
-  it("orders by damage", () => {
-    const damage = punish("ryu", "juri", "2HP").variants[0].punishes.map((p) => p.damage);
+  it("orders by the damage of every hit, not just the first", () => {
+    const { punishes } = punish("ryu", "juri", "2HP").variants[0];
+    const totals = punishes.map((p) => p.totalDamage as number);
 
-    expect(damage).toEqual([...damage].sort((a, b) => b - a));
+    expect(totals).toEqual([...totals].sort((a, b) => b - a));
+    expect(punishes.find((p) => p.name === "Shinku Hadoken")).toMatchObject({
+      totalDamage: 2000,
+      damageText: "400x5 (2000)",
+    });
   });
 
   it("says when a move is not negative on block", () => {

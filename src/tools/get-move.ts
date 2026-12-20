@@ -1,5 +1,6 @@
 import { tool } from "ai";
 import { z } from "zod";
+import { totalDamage } from "../domain/damage.ts";
 import { findCharacter, findMoves } from "../domain/find.ts";
 import type { Glossary } from "../domain/glossary.ts";
 import type { Character } from "../domain/schema.ts";
@@ -33,7 +34,8 @@ export function getMove(data: Dataset, query: z.infer<typeof inputSchema>) {
       recovery: m.recovery,
       onBlock: m.onBlock,
       onHit: m.onHit,
-      damage: m.damage,
+      totalDamage: totalDamage(m),
+      damageText: m.damageText,
       properties: m.properties,
       source: { url: m.source.url, fetchedAt: m.source.fetchedAt },
     })),
