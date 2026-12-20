@@ -13,13 +13,13 @@ Last updated: 2026-12-19.
 | Storage | JSON files in the repository, no database at first | Small, static dataset |
 | Model cost | Free to start, easy to swap for a paid one | Configure the model in a single module |
 | Language | Spanish only for now; English later | Do not hardcode text; answer in the language of the question |
+| Provider and model | Gemini free tier, `gemini-3.5-flash-lite` by default | Same question: 3.1 s, against 3 min 34 s with `gemini-3.8-flash` (one sample each) |
 | Observability and evaluations | Langfuse Cloud, Hobby plan | See what the model did and measure whether changes improve it |
 
 ## Proposed, not yet confirmed
 
 | Topic | Proposal |
 |-------|----------|
-| Provider | Gemini free tier. Alternatives: Groq, or Ollama running locally |
 | Architecture | Exact lookups and filters through tools; documents only for mechanics; punish logic in code, not computed by the model |
 | Mechanics content | Pass it directly as context; add retrieval only if it grows |
 | Own data | An overlay on top of the upstream JSON, including a Spanish slang and alias glossary |

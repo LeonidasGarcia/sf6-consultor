@@ -28,7 +28,7 @@ Add to `.env` (never committed):
 
 ```
 GOOGLE_GENERATIVE_AI_API_KEY=   # required, from Google AI Studio
-LLM_MODEL=                      # optional, default gemini-3.8-flash
+LLM_MODEL=                      # optional, default gemini-3.5-flash-lite
 LANGFUSE_PUBLIC_KEY=            # optional, enables tracing
 LANGFUSE_SECRET_KEY=
 LANGFUSE_BASE_URL=              # region of your Langfuse project
