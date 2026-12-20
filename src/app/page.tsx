@@ -25,10 +25,10 @@ export default function Home() {
         <article key={message.id} className={message.role === "user" ? styles.question : undefined}>
           {message.parts.map((part, i) => {
             if (part.type === "text") return <p key={i}>{part.text}</p>;
-            if (part.type === "tool-get_move") {
+            if (part.type.startsWith("tool-") && "input" in part && "output" in part) {
               return (
                 <details key={i}>
-                  <summary>get_move</summary>
+                  <summary>{part.type.slice("tool-".length)}</summary>
                   <pre>{JSON.stringify({ input: part.input, output: part.output }, null, 2)}</pre>
                 </details>
               );

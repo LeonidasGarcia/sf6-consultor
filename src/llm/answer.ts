@@ -1,5 +1,8 @@
 import { isStepCount, type LanguageModel, type ModelMessage, streamText } from "ai";
+import { findPunishesTool } from "../tools/find-punishes.ts";
+import { getCharacterTool } from "../tools/get-character.ts";
 import { type Dataset, getMoveTool } from "../tools/get-move.ts";
+import { searchMovesTool } from "../tools/search-moves.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
 
 export function answer(options: { model: LanguageModel; data: Dataset; messages: ModelMessage[] }) {
@@ -7,7 +10,12 @@ export function answer(options: { model: LanguageModel; data: Dataset; messages:
     model: options.model,
     instructions: SYSTEM_PROMPT,
     messages: options.messages,
-    tools: { get_move: getMoveTool(options.data) },
+    tools: {
+      get_move: getMoveTool(options.data),
+      search_moves: searchMovesTool(options.data),
+      get_character: getCharacterTool(options.data),
+      find_punishes: findPunishesTool(options.data),
+    },
     // The model needs one step to ask for data and another to write the answer.
     stopWhen: isStepCount(5),
     onStepEnd: ({ toolCalls, toolResults }) => {

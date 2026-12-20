@@ -5,7 +5,7 @@ import { loadCharacters } from "../src/domain/load-characters.ts";
 type Case = {
   id: string;
   question: string;
-  expect: { noData: true } | { character: string; input: string; field: string; value: number };
+  expect: { noData: true } | { character: string; input?: string; field: string; value: number };
 };
 
 const cases: Case[] = JSON.parse(readFileSync("evals/cases.json", "utf8"));
@@ -17,11 +17,13 @@ describe("evaluation cases", () => {
 
     for (const { id, expect: wanted } of cases) {
       if ("noData" in wanted) continue;
-      const move = characters
-        .find((c) => c.id === wanted.character)
-        ?.moves.find((m) => m.input.numpad === wanted.input);
+      const character = characters.find((c) => c.id === wanted.character);
+      // Without an input the expected value belongs to the character itself.
+      const record = wanted.input
+        ? character?.moves.find((m) => m.input.numpad === wanted.input)
+        : character;
 
-      expect(move?.[wanted.field as keyof typeof move], id).toBe(wanted.value);
+      expect((record as Record<string, unknown> | undefined)?.[wanted.field], id).toBe(wanted.value);
     }
   });
 });

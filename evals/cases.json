@@ -2,16 +2,57 @@
   {
     "id": "juri-2hp-on-block",
     "question": "¿cuánto es el fuerte agachado de Juri en bloqueo?",
-    "expect": { "character": "juri", "input": "2HP", "field": "onBlock", "value": -11 }
+    "expect": {
+      "character": "juri",
+      "input": "2HP",
+      "field": "onBlock",
+      "value": -11
+    }
   },
   {
     "id": "juri-2hp-startup",
     "question": "startup del 2HP de Juri",
-    "expect": { "character": "juri", "input": "2HP", "field": "startup", "value": 8 }
+    "expect": {
+      "character": "juri",
+      "input": "2HP",
+      "field": "startup",
+      "value": 8
+    }
   },
   {
     "id": "unknown-character",
     "question": "¿cuál es el startup del 2HP de Sol Badguy?",
-    "expect": { "noData": true }
+    "expect": {
+      "noData": true
+    }
+  },
+  {
+    "id": "ryu-4-frame-moves",
+    "question": "¿qué movimientos de Ryu salen en 4 frames?",
+    "expect": {
+      "character": "ryu",
+      "input": "5LP",
+      "field": "startup",
+      "value": 4
+    }
+  },
+  {
+    "id": "zangief-health",
+    "question": "¿cuánta vida tiene Zangief?",
+    "expect": {
+      "character": "zangief",
+      "field": "hp",
+      "value": 11000
+    }
+  },
+  {
+    "id": "ryu-punishes-juri-2hp",
+    "question": "¿con qué castiga Ryu el 2HP de Juri?",
+    "expect": {
+      "character": "juri",
+      "input": "2HP",
+      "field": "onBlock",
+      "value": -11
+    }
   }
 ]
