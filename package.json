@@ -9,11 +9,13 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "data:import": "node --env-file-if-exists=.env scripts/import-data.ts"
+    "data:import": "node --env-file-if-exists=.env scripts/import-data.ts",
+    "evals": "node --env-file-if-exists=.env evals/run.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.146",
     "@ai-sdk/react": "^4.0.211",
+    "@langfuse/client": "^6.2.0",
     "@langfuse/otel": "^6.2.0",
     "@langfuse/vercel-ai-sdk": "^6.2.0",
     "@opentelemetry/api": "~1.9.0",

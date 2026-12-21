@@ -36,4 +36,6 @@ LANGFUSE_BASE_URL=              # region of your Langfuse project
 
 Then run `npm run dev` and open http://localhost:3000. Tool calls are printed in the terminal.
 
-Expected answers for evaluation live in `evals/cases.json`; there is no runner against the model yet.
+## Evaluations
+
+`npm run evals` sends every case in `evals/cases.json` to the real model and reports how many answers are correct; `npm run evals -- <id>` runs one. Each case costs at least two requests of your quota. With Langfuse keys, the cases are synced to the `sf6-consultor` dataset and recorded as an experiment.
