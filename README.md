@@ -1,41 +1,47 @@
 # SF6 Consultor
 
-A personal learning project: ask Street Fighter 6 frame data and game mechanics questions in natural language, answered only from the project's own dataset.
+Proyecto personal de aprendizaje: haz preguntas en lenguaje natural sobre frame data y mecánicas de Street Fighter 6, y recibe respuestas basadas en el conjunto de datos del propio proyecto.
 
-**Status:** the chat answers questions about single moves, move filters, character data, punish candidates and general mechanics. Next step: evaluations against the real model.
+**Estado:** versión 1 completa. El chat responde preguntas sobre movimientos concretos, filtros de movimientos, datos de personajes, candidatos de castigo y mecánicas generales, y cuenta con evaluaciones contra el modelo real.
 
-## Documents
+## Documentos
 
-| Document | What it holds |
-|----------|---------------|
-| [Decisions](docs/decisions.md) | Goal, architecture, stack, model, language |
-| [Scope](docs/scope.md) | What version 1 includes and leaves out |
-| [Data](docs/data.md) | Data source, verified coverage, gaps, license |
-| [Plan](docs/plan.md) | Proposed structure, tools and build steps |
-| [Validation](docs/validation.md) | What is checked in the data, and what is not |
+Los documentos de `docs/` están en inglés.
 
-## Data attribution
+| Documento | Qué contiene |
+|-----------|--------------|
+| [Decisiones](docs/decisions.md) | Objetivo, arquitectura, stack, modelo e idioma |
+| [Alcance](docs/scope.md) | Qué incluye y qué deja fuera la versión 1 |
+| [Datos](docs/data.md) | Origen de los datos, cobertura verificada, huecos y licencia |
+| [Plan](docs/plan.md) | Estructura propuesta, herramientas y pasos de construcción |
+| [Validación](docs/validation.md) | Qué se comprueba en los datos y qué no |
 
-The frame data in `data/upstream/` is copied unmodified from [sf6-sensei](https://github.com/RyoSogawa/sf6-sensei), which derives it from the [SuperCombo Wiki](https://wiki.supercombo.gg/w/Street_Fighter_6). It is licensed under [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `data/upstream/NOTICE` and `data/upstream/LICENSE`. Street Fighter is a trademark of Capcom. This is an unofficial fan project.
+## Puesta en marcha
 
-## Nicknames
-
-Add your own slang in `data/own/aliases.json`, then run `npm test`: it fails if a nickname points to a character or input that does not exist.
-
-## Run the chat
-
-Add to `.env` (never committed):
+Instala las dependencias con `npm install` y añade a `.env` (nunca se versiona):
 
 ```
-GOOGLE_GENERATIVE_AI_API_KEY=   # required, from Google AI Studio
-LLM_MODEL=                      # optional, default gemini-3.5-flash-lite
-LANGFUSE_PUBLIC_KEY=            # optional, enables tracing
+GOOGLE_GENERATIVE_AI_API_KEY=   # obligatoria, de Google AI Studio
+LLM_MODEL=                      # opcional, por defecto gemini-3.5-flash-lite
+LANGFUSE_PUBLIC_KEY=            # opcional, activa las trazas
 LANGFUSE_SECRET_KEY=
-LANGFUSE_BASE_URL=              # region of your Langfuse project
+LANGFUSE_BASE_URL=              # región de tu proyecto de Langfuse
 ```
 
-Then run `npm run dev` and open http://localhost:3000. Tool calls are printed in the terminal.
+Después ejecuta `npm run dev` y abre http://localhost:3000. Las llamadas a herramientas se imprimen en la terminal.
 
-## Evaluations
+## Actualizar los datos
 
-`npm run evals` sends every case in `evals/cases.json` to the real model and reports how many answers are correct; `npm run evals -- <id>` runs one. Each case costs at least two requests of your quota. With Langfuse keys, the cases are synced to the `sf6-consultor` dataset and recorded as an experiment.
+`npm run data:import` descarga los datos de [sf6-sensei](https://github.com/RyoSogawa/sf6-sensei), los valida y solo entonces los guarda. El commit se toma, en este orden, del argumento (`npm run data:import -- <commit>`), de `SF6_DATA_COMMIT` en `.env` o de `data/upstream/SOURCE.json`. Después ejecuta `npm test`.
+
+## Apodos
+
+Añade tu propia jerga en `data/own/aliases.json` y ejecuta `npm test`: fallará si un apodo apunta a un personaje o un comando que no existe.
+
+## Evaluaciones
+
+`npm run evals` envía cada caso de `evals/cases.json` al modelo real e informa de cuántas respuestas son correctas; `npm run evals -- <id>` ejecuta solo uno. Cada caso consume al menos dos peticiones de tu cuota. Con las claves de Langfuse, los casos se sincronizan con el dataset `sf6-consultor` y se registran como un experimento.
+
+## Atribución de los datos
+
+El frame data de `data/upstream/` se copia sin modificaciones de [sf6-sensei](https://github.com/RyoSogawa/sf6-sensei), que lo obtiene de la [wiki SuperCombo](https://wiki.supercombo.gg/w/Street_Fighter_6). Tiene licencia [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/); consulta `data/upstream/NOTICE` y `data/upstream/LICENSE`. Street Fighter es una marca registrada de Capcom. Este es un proyecto de fans no oficial.
