@@ -54,5 +54,13 @@
       "field": "onBlock",
       "value": -11
     }
+  },
+  {
+    "id": "burnout-duration",
+    "question": "¿cuánto dura el Burnout?",
+    "expect": {
+      "topic": "burnout",
+      "contains": "20 segundos"
+    }
   }
 ]

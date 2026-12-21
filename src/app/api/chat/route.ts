@@ -6,6 +6,7 @@ import {
 } from "ai";
 import { loadGlossary } from "@/domain/glossary.ts";
 import { loadCharacters } from "@/domain/load-characters.ts";
+import { loadMechanics } from "@/domain/mechanics.ts";
 import { answer } from "@/llm/answer.ts";
 import { model } from "@/llm/model.ts";
 
@@ -14,6 +15,7 @@ let data: ReturnType<typeof loadData> | undefined;
 const loadData = async () => ({
   characters: await loadCharacters(),
   glossary: await loadGlossary(),
+  mechanics: await loadMechanics(),
 });
 
 export async function POST(request: Request) {

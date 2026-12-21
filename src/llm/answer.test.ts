@@ -2,6 +2,7 @@ import { MockLanguageModelV4, simulateReadableStream } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
 import { loadGlossary } from "../domain/glossary.ts";
 import { loadCharacters } from "../domain/load-characters.ts";
+import { loadMechanics } from "../domain/mechanics.ts";
 import { answer } from "./answer.ts";
 
 const usage = {
@@ -44,7 +45,7 @@ describe("answer", () => {
 
     const result = answer({
       model,
-      data: { characters: await loadCharacters(), glossary: await loadGlossary() },
+      data: { characters: await loadCharacters(), glossary: await loadGlossary(), mechanics: await loadMechanics() },
       messages: [{ role: "user", content: "2HP de Juri?" }],
     });
 
