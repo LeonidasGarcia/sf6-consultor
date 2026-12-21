@@ -20,7 +20,7 @@
   {
     "id": "bison-throw",
     "question": "¿en cuántos frames sale el agarre de bison?",
-    "expect": { "tool": "get_move", "character": "m_bison", "move": "LPLK", "answer": ["5"] },
+    "expect": { "tool": ["get_move", "search_moves"], "character": "m_bison", "move": "LPLK", "answer": ["5"] },
     "guard": { "character": "m_bison", "input": "LPLK", "field": "startup", "value": 5 }
   },
   {

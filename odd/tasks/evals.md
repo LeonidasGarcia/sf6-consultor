@@ -17,3 +17,4 @@ Objective: "A command reports how many answers are correct." Branch: `feat/evals
 
 - L1: "Si, vamos con ello"
 - Evidence: scoring RED then green, 61/61 tests. First full run on gemini-3.5-flash-lite: 10/11, 0 provider errors. bison-throw answered correctly through search_moves while the case requires get_move.
+- 2026-12-21: user accepted that bison-throw may use get_move or search_moves ("Si, acepto tu recomendacion").

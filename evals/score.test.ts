@@ -24,6 +24,14 @@ describe("score", () => {
     expect(run("Es -1 en bloqueo.")).toEqual([expect.stringContaining("-11")]);
   });
 
+  it("accepts any of the listed tools; a filter search has no move to check", () => {
+    const either: Expectation = { ...expectation, tool: ["get_move", "search_moves"] };
+    const search = { name: "search_moves", input: { character: "Juri" } };
+
+    expect(score(either, { text: "-11", calls: [search] }, data)).toEqual([]);
+    expect(score(either, { text: "-11", calls: [{ name: "get_character", input: {} }] }, data)).not.toEqual([]);
+  });
+
   it("does not take a number from a date or a link", () => {
     const only = score({ answer: ["8"] }, { calls: [], text: "Datos de 2026-08-08 en https://x.dev/8" }, data);
 

@@ -2,7 +2,7 @@ import { findCharacter, findMoves } from "../src/domain/find.ts";
 import type { Dataset } from "../src/tools/get-move.ts";
 
 export type Expectation = {
-  tool?: string;
+  tool?: string | string[]; // any of them is acceptable
   character?: string; // character asked about (the defender in a punish question)
   attacker?: string;
   move?: string; // numpad input
@@ -30,20 +30,22 @@ function mentions(text: string, expected: string) {
 
 export function score(expected: Expectation, run: Run, data: Dataset): string[] {
   const failures: string[] = [];
-  const calls = expected.tool ? run.calls.filter((c) => c.name === expected.tool) : run.calls;
+  const tools = expected.tool ? [expected.tool].flat() : [];
+  const calls = tools.length ? run.calls.filter((c) => tools.includes(c.name)) : run.calls;
   if (expected.tool && !calls.length) {
-    failures.push(`expected ${expected.tool}, called ${run.calls.map((c) => c.name).join(", ") || "nothing"}`);
+    failures.push(`expected ${tools.join(" or ")}, called ${run.calls.map((c) => c.name).join(", ") || "nothing"}`);
   }
 
   const resolve = (value: unknown) =>
     typeof value === "string" ? findCharacter(data.characters, data.glossary, value) : undefined;
 
-  const matches = calls.some(({ input }) => {
+  const matches = calls.some(({ name, input }) => {
     const character = resolve(input.character ?? input.defender);
     if (expected.character && character?.id !== expected.character) return false;
     if (expected.attacker && resolve(input.attacker)?.id !== expected.attacker) return false;
     if (expected.topic && input.topic !== expected.topic) return false;
-    if (!expected.move) return true;
+    // search_moves filters by numbers, so it never names the move.
+    if (!expected.move || name === "search_moves") return true;
     return (
       !!character &&
       typeof input.move === "string" &&
