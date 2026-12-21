@@ -5,8 +5,7 @@ import { loadMechanics } from "../src/domain/mechanics.ts";
 
 type Case = {
   id: string;
-  question: string;
-  expect: { noData: true } | { topic: string; contains: string } | { character: string; input?: string; field: string; value: number };
+  guard?: { topic: string; contains: string } | { character: string; input?: string; field: string; value: number };
 };
 
 const cases: Case[] = JSON.parse(readFileSync("evals/cases.json", "utf8"));
@@ -17,19 +16,18 @@ describe("evaluation cases", () => {
     const characters = await loadCharacters();
     const { topics } = await loadMechanics();
 
-    for (const { id, expect: wanted } of cases) {
-      if ("noData" in wanted) continue;
-      if ("topic" in wanted) {
-        expect(topics.find((t) => t.id === wanted.topic)?.text, id).toContain(wanted.contains);
+    expect(new Set(cases.map((c) => c.id)).size).toBe(cases.length);
+    for (const { id, guard } of cases) {
+      if (!guard) continue;
+      if ("topic" in guard) {
+        expect(topics.find((t) => t.id === guard.topic)?.text, id).toContain(guard.contains);
         continue;
       }
-      const character = characters.find((c) => c.id === wanted.character);
+      const character = characters.find((c) => c.id === guard.character);
       // Without an input the expected value belongs to the character itself.
-      const record = wanted.input
-        ? character?.moves.find((m) => m.input.numpad === wanted.input)
-        : character;
+      const record = guard.input ? character?.moves.find((m) => m.input.numpad === guard.input) : character;
 
-      expect((record as Record<string, unknown> | undefined)?.[wanted.field], id).toBe(wanted.value);
+      expect((record as Record<string, unknown> | undefined)?.[guard.field], id).toBe(guard.value);
     }
   });
 });

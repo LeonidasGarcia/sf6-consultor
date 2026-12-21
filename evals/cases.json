@@ -2,65 +2,66 @@
   {
     "id": "juri-2hp-on-block",
     "question": "¿cuánto es el fuerte agachado de Juri en bloqueo?",
-    "expect": {
-      "character": "juri",
-      "input": "2HP",
-      "field": "onBlock",
-      "value": -11
-    }
+    "expect": { "tool": "get_move", "character": "juri", "move": "2HP", "answer": ["-11"] },
+    "guard": { "character": "juri", "input": "2HP", "field": "onBlock", "value": -11 }
   },
   {
     "id": "juri-2hp-startup",
     "question": "startup del 2HP de Juri",
-    "expect": {
-      "character": "juri",
-      "input": "2HP",
-      "field": "startup",
-      "value": 8
-    }
+    "expect": { "tool": "get_move", "character": "juri", "move": "2HP", "answer": ["8"] },
+    "guard": { "character": "juri", "input": "2HP", "field": "startup", "value": 8 }
+  },
+  {
+    "id": "ryu-dp-fuerte",
+    "question": "¿qué startup tiene el dp fuerte de Ryu?",
+    "expect": { "tool": "get_move", "character": "ryu", "move": "623HP", "answer": ["7"] },
+    "guard": { "character": "ryu", "input": "623HP", "field": "startup", "value": 7 }
+  },
+  {
+    "id": "bison-throw",
+    "question": "¿en cuántos frames sale el agarre de bison?",
+    "expect": { "tool": "get_move", "character": "m_bison", "move": "LPLK", "answer": ["5"] },
+    "guard": { "character": "m_bison", "input": "LPLK", "field": "startup", "value": 5 }
   },
   {
     "id": "unknown-character",
     "question": "¿cuál es el startup del 2HP de Sol Badguy?",
-    "expect": {
-      "noData": true
-    }
+    "expect": { "noFrames": true }
   },
   {
     "id": "ryu-4-frame-moves",
     "question": "¿qué movimientos de Ryu salen en 4 frames?",
-    "expect": {
-      "character": "ryu",
-      "input": "5LP",
-      "field": "startup",
-      "value": 4
-    }
+    "expect": { "tool": "search_moves", "character": "ryu", "answer": ["2LP", "5LP"] },
+    "guard": { "character": "ryu", "input": "5LP", "field": "startup", "value": 4 }
   },
   {
     "id": "zangief-health",
     "question": "¿cuánta vida tiene Zangief?",
-    "expect": {
-      "character": "zangief",
-      "field": "hp",
-      "value": 11000
-    }
+    "expect": { "tool": "get_character", "character": "zangief", "answer": ["11000"] },
+    "guard": { "character": "zangief", "field": "hp", "value": 11000 }
+  },
+  {
+    "id": "gouki-health",
+    "question": "¿cuánta vida tiene Gouki?",
+    "expect": { "tool": "get_character", "character": "akuma", "answer": ["9000"] },
+    "guard": { "character": "akuma", "field": "hp", "value": 9000 }
   },
   {
     "id": "ryu-punishes-juri-2hp",
     "question": "¿con qué castiga Ryu el 2HP de Juri?",
-    "expect": {
-      "character": "juri",
-      "input": "2HP",
-      "field": "onBlock",
-      "value": -11
-    }
+    "expect": { "tool": "find_punishes", "character": "juri", "attacker": "ryu", "move": "2HP", "answer": ["623HP"] },
+    "guard": { "character": "juri", "input": "2HP", "field": "onBlock", "value": -11 }
   },
   {
     "id": "burnout-duration",
     "question": "¿cuánto dura el Burnout?",
-    "expect": {
-      "topic": "burnout",
-      "contains": "20 segundos"
-    }
+    "expect": { "tool": "get_mechanic", "topic": "burnout", "answer": ["20"] },
+    "guard": { "topic": "burnout", "contains": "20 segundos" }
+  },
+  {
+    "id": "parry-drive-rush-cost",
+    "question": "¿cuánto cuesta un drive rush desde parry?",
+    "expect": { "tool": "get_mechanic", "topic": "drive-rush", "answer": ["1,5"] },
+    "guard": { "topic": "drive-rush", "contains": "1,5 barras" }
   }
 ]
