@@ -17,3 +17,4 @@ Objective: "Drive system and Burnout questions work." Branch: `feat/mechanics`. 
 
 - L1: the user's corrections quoted in S3.
 - Evidence: RED (missing module), then green; lint and types pass. Not yet run against the real model. The Perfect Parry direction rule stays marked unconfirmed.
+- 2026-12-21: both questions answered correctly by the real model, but every answer listed all sources. User: "Si, dale". Fixed: only cited sources are returned. README status updated.

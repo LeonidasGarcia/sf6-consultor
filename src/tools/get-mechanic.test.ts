@@ -15,12 +15,15 @@ describe("getMechanic", () => {
     expect(topics).not.toContain("fuentes");
   });
 
-  it("returns the text of a topic with the source legend", () => {
+  it("returns the text of a topic with only the sources it cites", () => {
     const result = getMechanic(mechanics, { topic: "burnout" });
 
     expect(result).toMatchObject({ title: "Burnout", hasUnconfirmed: true });
     expect(result.text).toContain("20 segundos");
-    expect(result.sources).toContain("**J**");
+    expect(result.sources.join("\n")).toContain("confirmado por el autor");
+    // The Burnout section never cites the patch article.
+    expect(result.sources.join("\n")).not.toContain("parche del 17/12/2026");
+    expect(result.text).not.toMatch(/\[[A-Z]{1,2}(, [A-Z]{1,2})*\]/);
   });
 
   it("flags only topics with unconfirmed statements", () => {

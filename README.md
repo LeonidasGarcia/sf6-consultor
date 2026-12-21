@@ -2,7 +2,7 @@
 
 A personal learning project: ask Street Fighter 6 frame data and game mechanics questions in natural language, answered only from the project's own dataset.
 
-**Status:** planning. No code yet. Next step: the application plan.
+**Status:** the chat answers questions about single moves, move filters, character data, punish candidates and general mechanics. Next step: evaluations against the real model.
 
 ## Documents
 
