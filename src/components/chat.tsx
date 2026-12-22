@@ -1,6 +1,7 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
+import type { UIMessage } from "ai";
 import { useEffect, useRef, useState } from "react";
 import { Markdown } from "./markdown.tsx";
 import styles from "./chat.module.css";
@@ -31,9 +32,17 @@ const suggestions = [
   "¿Cuál es el movimiento más rápido de Ken?",
 ];
 
-export function Chat() {
+export function Chat({
+  id,
+  initialMessages,
+  onSaved,
+}: {
+  id: string;
+  initialMessages: UIMessage[];
+  onSaved: () => void;
+}) {
   const [input, setInput] = useState("");
-  const { messages, sendMessage, regenerate, status, error } = useChat();
+  const { messages, sendMessage, regenerate, status, error } = useChat({ id, messages: initialMessages, onFinish: onSaved });
   const busy = status === "submitted" || status === "streaming";
   const bottom = useRef<HTMLDivElement>(null);
 
@@ -49,11 +58,6 @@ export function Chat() {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.header}>
-        <span className={styles.logo}>SF6</span>
-        <h1>{copy.title}</h1>
-      </header>
-
       <main className={styles.feed}>
         {messages.length === 0 && (
           <section className={styles.welcome}>

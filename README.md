@@ -28,6 +28,15 @@ LANGFUSE_SECRET_KEY=
 LANGFUSE_BASE_URL=              # región de tu proyecto de Langfuse
 ```
 
+Las conversaciones se guardan en Postgres. Con Docker en marcha, levanta la base de datos y crea las tablas (solo la primera vez):
+
+```bash
+npm run db:up
+npm run db:migrate
+```
+
+Usa `postgres://sf6:sf6@localhost:5433/sf6` por defecto (ver `docker-compose.yml`); define `DATABASE_URL` para usar otra.
+
 Después ejecuta `npm run dev` y abre http://localhost:3000. Las llamadas a herramientas se imprimen en la terminal.
 
 ## Actualizar los datos

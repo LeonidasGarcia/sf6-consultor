@@ -1,0 +1,18 @@
+.app { display: flex; height: 100dvh; }
+.sidebar { width: 270px; flex-shrink: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; border-right: 1px solid var(--border); background: rgba(0, 0, 0, 0.2); }
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+.brand h1 { font-size: 1.05rem; margin: 0; }
+.logo { background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: 6px; font-style: italic; }
+.new { background: var(--surface-2); color: var(--text); border: 1px dashed var(--accent); border-radius: 10px; padding: 0.6rem; cursor: pointer; font-weight: 600; }
+.new:hover { background: var(--surface-3); }
+.list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; }
+.empty { color: var(--muted); font-size: 0.85rem; }
+.item, .active { display: flex; align-items: center; border-radius: 8px; }
+.item:hover { background: var(--surface-2); }
+.active { background: var(--surface-3); box-shadow: inset 3px 0 var(--accent); }
+.title { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: var(--text); padding: 0.55rem 0.7rem; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.remove { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 0 0.6rem; visibility: hidden; }
+.item:hover .remove, .active .remove { visibility: visible; }
+.remove:hover { color: var(--accent-3); }
+.main { flex: 1; min-width: 0; height: 100%; display: flex; }
+@media (max-width: 700px) { .sidebar { display: none; } }

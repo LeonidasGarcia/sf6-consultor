@@ -1,5 +1,5 @@
-import { Chat } from "../components/chat.tsx";
+import { ChatApp } from "../components/chat-app.tsx";
 
 export default function Home() {
-  return <Chat />;
+  return <ChatApp />;
 }
