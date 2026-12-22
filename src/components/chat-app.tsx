@@ -15,7 +15,8 @@ const copy = {
 };
 
 export function ChatApp() {
-  const [chatId, setChatId] = useState(() => crypto.randomUUID());
+  // Generated after mount: a random value during prerender would be frozen into the page.
+  const [chatId, setChatId] = useState<string | null>(null);
   const [initial, setInitial] = useState<UIMessage[]>([]);
   const [loading, setLoading] = useState(false);
   const [list, setList] = useState<Summary[]>([]);
@@ -26,8 +27,10 @@ export function ChatApp() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads the saved list once on mount
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time setup on mount */
+    setChatId(crypto.randomUUID());
     void refresh();
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [refresh]);
 
   const open = async (id: string) => {
@@ -74,7 +77,7 @@ export function ChatApp() {
         </nav>
       </aside>
       <div className={styles.main}>
-        {!loading && <Chat key={chatId} id={chatId} initialMessages={initial} onSaved={refresh} />}
+        {chatId && !loading && <Chat key={chatId} id={chatId} initialMessages={initial} onSaved={refresh} />}
       </div>
     </div>
   );
